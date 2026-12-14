@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {redact} from '../engine.js';
+test('redacts email and PAN',()=>{const r=redact('a@example.com ABCDE1234F');assert.equal(r.findings.length,2);assert.ok(!r.text.includes('example.com'));assert.ok(!r.text.includes('1234F'))});test('preserves ordinary text',()=>assert.equal(redact('Hello world').text,'Hello world'));test('redacts possible phone and Aadhaar',()=>assert.equal(redact('9876543210 2345 6789 0123').findings.length,2));
